@@ -1,17 +1,90 @@
 <!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/mystery/icon.svg" />
-    <link rel="apple-touch-icon" href="/mystery/icon-192.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#19271c" />
-    <meta name="description" content="一个人，一盏灯，一份未结的档案。可离线游玩的原创调查冒险。" />
-    <title>诡秘档案 · 私人调查事务所</title>
-    <script type="module" crossorigin src="/mystery/assets/index-MwuwIaBL.js"></script>
-    <link rel="stylesheet" crossorigin href="/mystery/assets/index-D8WIQzr9.css">
-  <link rel="manifest" href="/mystery/manifest.webmanifest"></head>
-  <body>
-    <div id="root"></div>
-  </body>
+<html lang="zh-CN" data-web-retired>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141d18">
+  <title>诡秘档案 · 旧存档迁移</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, 'Microsoft YaHei', sans-serif; background: #141d18; color: #e8e4d3; }
+    main { max-width: 41rem; margin: min(12vh, 5rem) auto; padding: 1.5rem; border: 1px solid #465644; }
+    h1 { font-size: clamp(1.7rem, 5vw, 2.5rem); margin: .25rem 0 1rem; }
+    h2 { font-size: 1.1rem; margin-top: 1.75rem; }
+    p { line-height: 1.8; }
+    button, .button { display: inline-block; font: inherit; border: 1px solid #cbb981; padding: .65rem .9rem; color: #191f19; background: #cbb981; text-decoration: none; cursor: pointer; border-radius: .2rem; }
+    button:disabled { opacity: .6; cursor: wait; }
+    :focus-visible { outline: 2px solid #e8e4d3; outline-offset: 3px; }
+    .hint, #status { color: #afb9aa; font-size: .92rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="hint">诡秘档案 · 旧网页已退役</p>
+    <h1>请从 Rain 工具箱继续调查</h1>
+    <p>打开工具箱，在「Windows 程序」中点击「诡秘档案」。首次自动下载安装，以后由工具箱检查更新，已安装后可以离线游玩。</p>
+    <a class="button" href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/download/toolbox/RainToolbox.exe">下载 Rain 工具箱</a>
+    <h2>要把旧网页的进度带走？</h2>
+    <p>在原先游玩的浏览器、资料或旧 App 窗口打开本页。导出后，在 Windows 版选择「设置 → 恢复备份」。恢复会替换 Windows 版当前档案，已经开始新调查的话，请先备份。</p>
+    <button id="backup" type="button">导出旧存档</button>
+    <p id="status" role="status">此页只读取本机旧档，不会删除或上传。</p>
+    <noscript><p>浏览器需要启用 JavaScript 才能读取本机存档。</p></noscript>
+  </main>
+  <script>
+    function readBackup() {
+      return new Promise((resolve, reject) => {
+        let empty = false;
+        const request = indexedDB.open('weird-archives');
+        request.onupgradeneeded = () => {
+          empty = true;
+          request.transaction.abort();
+        };
+        request.onerror = () => empty ? resolve(undefined) : reject(request.error);
+        request.onblocked = () => reject(new Error('档案正在使用，请关闭其他诡秘档案窗口后再试。'));
+        request.onsuccess = () => {
+          const database = request.result;
+          if (!database.objectStoreNames.contains('archive')) {
+            database.close();
+            resolve(undefined);
+            return;
+          }
+          const transaction = database.transaction('archive', 'readonly');
+          const read = transaction.objectStore('archive').get('current');
+          transaction.oncomplete = () => { database.close(); resolve(read.result); };
+          transaction.onabort = () => { database.close(); reject(transaction.error); };
+        };
+      });
+    }
+
+    const backup = document.getElementById('backup');
+    const status = document.getElementById('status');
+    backup.addEventListener('click', async () => {
+      backup.disabled = true;
+      try {
+        const saved = await readBackup();
+        if (saved === undefined) {
+          status.textContent = '此窗口没有旧存档。请用当时游玩的浏览器、个人资料或旧 App 打开本页。';
+          return;
+        }
+        const url = URL.createObjectURL(new Blob([JSON.stringify(saved, null, 2)], { type: 'application/json' }));
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = '诡秘档案旧网页备份.json';
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+        status.textContent = '已发起下载。原存档没有被修改。';
+      } catch (error) {
+        status.textContent = '无法读取旧存档：' + (error?.message || '浏览器的本机存储不可用。');
+      } finally {
+        backup.disabled = false;
+      }
+    });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .catch(error => console.warn('无法更新旧网页的离线缓存。', error));
+    }
+  </script>
+</body>
 </html>

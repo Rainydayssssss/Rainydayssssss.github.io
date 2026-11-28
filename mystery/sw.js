@@ -1,1 +1,30 @@
-if(!self.define){let e,r={};const i=(i,a)=>(i=new URL(i+".js",a).href,r[i]||new Promise(r=>{if("document"in self){const e=document.createElement("script");e.src=i,e.onload=r,document.head.appendChild(e)}else e=i,importScripts(i),r()}).then(()=>{let e=r[i];if(!e)throw new Error(`Module ${i} didn’t register its module`);return e}));self.define=(a,s)=>{const n=e||("document"in self?document.currentScript.src:"")||location.href;if(r[n])return;let c={};const d=e=>i(e,n),f={module:{uri:n},exports:c,require:d};r[n]=Promise.all(a.map(e=>f[e]||d(e))).then(e=>(s(...e),c))}}define(["./workbox-2fbc6a65"],function(e){"use strict";self.addEventListener("message",e=>{e.data&&"SKIP_WAITING"===e.data.type&&self.skipWaiting()}),e.precacheAndRoute([{url:"theme.css",revision:"a6f6b10c252b940e031eef095d52f05a"},{url:"manifest.webmanifest",revision:"b3102c55eec8da2ba0ca1f51399b6569"},{url:"index.html",revision:"41671de3135b539da90fc49865847201"},{url:"icon.svg",revision:"5a3e3d34f1aac9782f2e7b1fc40f5dc4"},{url:"icon.ico",revision:"291887e1031412f02857c8ca89e23dd3"},{url:"icon-512.png",revision:"dc5c59a82f9b9b170c97c49151120a39"},{url:"icon-192.png",revision:"bcec7f294b2305ed34a8994d2f285e06"},{url:"audio/study.wav",revision:"c8e77f8701c8932ae9747d40ea4bf946"},{url:"audio/rain.wav",revision:"dc66bf900870b1c50e026b5ca24ea8eb"},{url:"audio/depths.wav",revision:"b23ed779b114e973518385397a9314a4"},{url:"audio/dawn.wav",revision:"79bea50f6a73613a6fea276ac94466cb"},{url:"assets/workbox-window.prod.es5-BBnX5xw4.js",revision:null},{url:"assets/index-MwuwIaBL.js",revision:null},{url:"assets/index-D8WIQzr9.css",revision:null},{url:"art/water.svg",revision:"517b8cb2dfede003243d6f81ae2632f7"},{url:"art/train.svg",revision:"687b4089d0dd32df30dea5cf7f6daa67"},{url:"art/train-two.svg",revision:"05ef4cbb09346f8ee61b45dd75f9ee32"},{url:"art/train-three.svg",revision:"24bb7297ff7ce4207fe5dd12df5f7d44"},{url:"art/train-six.svg",revision:"004c8abffc259cfa0359239cd3d3fc5a"},{url:"art/train-rear.svg",revision:"d91c81fef89ba35eca183705c6992ffa"},{url:"art/train-one.svg",revision:"c666e72265fe607c11e556f547cdf0a2"},{url:"art/train-four.svg",revision:"fd53014ab3feda2da08c524739a25767"},{url:"art/train-five.svg",revision:"c3d2284ec09c74979cff334d3b7c8a6e"},{url:"art/train-dawn.svg",revision:"a4a5d9c50f14548938a5356b768cbe5a"},{url:"art/train-dark.svg",revision:"4bb715c424c343bfa05f8b5f3e42294f"},{url:"art/train-cab.svg",revision:"102b52898fd852f8c06ff63125896be6"},{url:"art/train-bag.svg",revision:"760eba7480a429cf66dcbec26ee90fb6"},{url:"art/tide-voice-trace.svg",revision:"3dfe8552fcbbf87fc52adeef4af572aa"},{url:"art/tide-saloon.jpg",revision:"917fa0204f860e687ccfb1022741c2c7"},{url:"art/tide-platform.jpg",revision:"9b611d29ab31d3d3591b46f2b0a1d555"},{url:"art/tide-ledger-layers.svg",revision:"39db789ab000e69a4086f11dee028e1c"},{url:"art/tide-lantern-trace.svg",revision:"7e901b603bc99e6292240dde4d727255"},{url:"art/tide-dispatch.jpg",revision:"9b0e8a1696e4ea2a8b228715009ccc8e"},{url:"art/interior.svg",revision:"f3ef0da7dd4e5ab0c5dd04c22338eb9b"},{url:"art/apartment.svg",revision:"1f42bb50b3399c9a4a0357076e532ce1"},{url:"manifest.webmanifest",revision:"b3102c55eec8da2ba0ca1f51399b6569"}],{}),e.cleanupOutdatedCaches(),e.registerRoute(new e.NavigationRoute(e.createHandlerBoundToURL("/mystery/index.html")))});
+const scope = self.registration.scope
+const cacheName = `weird-archives-retired-v1-${scope}`
+const pageUrl = new URL('index.html', scope).href
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const response = await fetch(`${pageUrl}?desktop=1`, { cache: 'reload' })
+    if (!response.ok || !(await response.clone().text()).includes('data-web-retired')) {
+      throw new Error('The save transfer page is not available yet')
+    }
+    const cache = await caches.open(cacheName)
+    await cache.put(pageUrl, response)
+    await self.skipWaiting()
+  })())
+})
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const names = await caches.keys()
+    await Promise.all(names.filter(name => name.startsWith('workbox-precache-') && name.endsWith(scope))
+      .map(name => caches.delete(name)))
+    await self.clients.claim()
+  })())
+})
+
+self.addEventListener('fetch', event => {
+  if (event.request.method === 'GET' && event.request.mode === 'navigate' && event.request.url.startsWith(scope)) {
+    event.respondWith(caches.open(cacheName).then(cache => cache.match(pageUrl)).then(page => page ?? fetch(pageUrl)))
+  }
+})
