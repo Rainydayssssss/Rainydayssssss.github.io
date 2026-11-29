@@ -46,12 +46,10 @@
   <section>
     <h2>网页应用</h2>
     <div class="grid">
-      <a class="card" href="audiobook/">
-        <h3>听书</h3>
-        <p>导入 TXT、EPUB、Word、PDF 或直接粘贴文字，用微软“自然人声”或本机克隆的声音逐句朗读。连上云端后，电脑上生成好的整本音频在手机上直接播放。</p>
-        <span class="hint">电脑上请用 Microsoft Edge 打开；手机版见下方。</span>
-        <span class="go">打开 →</span>
-      </a>
+      <!-- catalog:web:start -->
+      <a class="card" href="/audiobook/"><h3>听书</h3><p>微软自然人声朗读电子书</p><span class="hint">电脑上请用 Microsoft Edge 打开；手机版见下方。</span><span class="go">打开 →</span></a>
+      <a class="card" href="/fitness/"><h3>居家训练</h3><p>上下肢交替 · 逐组打卡 · 体态训练</p><span class="go">打开 →</span></a>
+      <!-- catalog:web:end -->
     </div>
     <p class="small" style="margin-top:12px">听书连上云端同步后，书架、进度和生成好的音频在电脑和手机上都一样。</p>
   </section>
@@ -62,12 +60,12 @@
       <h3>听书 · 安卓版</h3>
       <p>下载后在手机上点开安装（提示“未知来源”时选允许）。锁屏、切到后台都能继续听；以后有新版，打开听书会提示下载，直接覆盖安装。</p>
       <a class="button" href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/download/audiobook-android/listen-books.apk">下载安卓版（APK）</a>
-      <p class="small">装好后点右上角“云端同步”→“扫码连接”，扫电脑上“云端同步”里的二维码，书和电脑上生成好的音频就同步过来了。</p>
+      <p class="small">装好后打开“云端同步”，填入同一个私有仓库名，并为手机单独创建有期限的令牌。不需要复制电脑上的令牌。</p>
     </div>
     <div class="card">
       <h3>听书 · iPhone / iPad</h3>
       <p>用 <strong>Safari</strong> 打开 <a href="audiobook/">rainydayssssss.github.io/audiobook/</a>，点底部的“分享”按钮，选“添加到主屏幕”。以后从主屏幕的“听书”图标打开：全屏、锁屏能继续播放，也能下载离线听。</p>
-      <span class="hint">苹果不允许不经 App Store 安装原生 App（需要每年 99 美元的开发者账号），所以 iPhone 用主屏幕网页应用，功能和安卓版一样。</span>
+      <span class="hint">iPhone 使用主屏幕网页应用。需要云同步时，在主屏幕版单独连接私有书架。</span>
     </div>
   </section>
 
@@ -77,31 +75,18 @@
       <h3>推荐：Rain 工具箱（只需下载一次）</h3>
       <p>双击运行后会安装到本机并在桌面创建图标。以后点工具箱里的程序或桌面图标，会自动检查并使用最新版，不用再来这里下载。</p>
       <a class="button" href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/download/toolbox/RainToolbox.exe">下载 Rain 工具箱</a>
-      <p class="small">第一次运行如果出现“Windows 已保护你的电脑”，点“更多信息”→“仍要运行”。需要 Windows 10 或 11。</p>
+      <p class="small">需要 Windows 10 或 11。请只从这里链接的 Rain 官方 Release 下载；如果来源或安全提示异常，不要运行。</p>
     </div>
     <table class="apps">
       <thead><tr><th>程序</th><th>说明</th><th>单独下载（最新版）</th></tr></thead>
       <tbody>
-        <tr>
-          <td>诡秘档案</td>
-          <td>离线单人推理冒险，由 Rain 工具箱下载安装及更新。已经有网页进度？<a href="mystery/">导出旧存档</a>。</td>
-          <td>从工具箱打开</td>
-        </tr>
-        <tr>
-          <td>股票异动监控</td>
-          <td>输入代码或名称，监控沪深京 A 股的异常波动偏离值，盘中每 8 秒刷新。</td>
-          <td><a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/download/stock-abnormal-monitor/stock-abnormal-monitor.zip">zip</a> · <a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/tag/stock-abnormal-monitor">版本</a></td>
-        </tr>
-        <tr>
-          <td>影音转文字</td>
-          <td>本地视频/音频或 B 站、抖音链接转文字，导出 TXT、SRT、VTT。</td>
-          <td><a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/download/media-transcriber/media-transcriber.zip">zip</a> · <a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/tag/media-transcriber">版本</a></td>
-        </tr>
-        <tr>
-          <td>北京时间定时按键</td>
-          <td>按 NTP 校准的北京时间，在指定时刻向前台窗口发送按键或组合键。</td>
-          <td><a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/download/beijing-time-hotkey/beijing-time-hotkey.zip">zip</a> · <a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/tag/beijing-time-hotkey">版本</a></td>
-        </tr>
+        <!-- catalog:desktop:start -->
+        <tr><td>股票异动监控</td><td>A 股异常波动偏离值监控</td><td><a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/download/stock-abnormal-monitor/stock-abnormal-monitor.zip">zip</a> · <a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/tag/stock-abnormal-monitor">版本</a></td></tr>
+        <tr><td>影音转文字</td><td>视频、音频和网页链接转文字</td><td><a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/download/media-transcriber/media-transcriber.zip">zip</a> · <a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/tag/media-transcriber">版本</a></td></tr>
+        <tr><td>北京时间定时按键</td><td>按北京时间精确定时按键</td><td><a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/download/beijing-time-hotkey/beijing-time-hotkey.zip">zip</a> · <a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/tag/beijing-time-hotkey">版本</a></td></tr>
+        <tr><td>苏念语音播报</td><td>同花顺等软件用苏念的声音播报</td><td><a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/download/sunian-voice/sunian-voice.zip">zip</a> · <a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/tag/sunian-voice">版本</a></td></tr>
+        <tr><td>诡秘档案</td><td>离线单人推理冒险 · 沉浸式独立窗口。<a href="mystery/">导出旧网页存档</a></td><td><a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/download/mystery/mystery.zip">zip</a> · <a href="https://github.com/Rainydayssssss/Rainydayssssss.github.io/releases/tag/mystery">版本</a></td></tr>
+        <!-- catalog:desktop:end -->
       </tbody>
     </table>
     <p class="small" style="margin-top:12px">单独下载的 zip 需要解压整个文件夹后运行其中的 exe，不会自动更新。</p>
