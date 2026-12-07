@@ -13,6 +13,7 @@ Rain 的网页应用与 Windows 程序发布站：<https://rainydayssssss.github
 | `.well-known/assetlinks.json` | 本仓库 | 让听书安卓版直接打开 `audiobook/` 的配对链接；指纹要与安卓版签名密钥一致 |
 | Release `audiobook-android` | `audiobook-reader` | 听书安卓版 `listen-books.apk` + `version.txt` |
 | Release `stock-abnormal-monitor` | `stock-abnormal-monitor` | 股票异动监控 zip + `version.txt` |
+| Release `review-checklist` | `rain-toolbox`（`tools/review-checklist`） | 复盘清单 zip + `version.txt` |
 | Release `media-transcriber` | `media-transcriber` | 影音转文字 zip + `version.txt` |
 | Release `beijing-time-hotkey` | `beijing-time-hotkey` | 北京时间定时按键 zip + `version.txt` |
 | Release `sunian-voice` | `sunian-voice` | 苏念语音播报 zip + `version.txt`，不包括私人语音包 |
