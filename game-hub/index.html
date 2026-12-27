@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>海外游戏管理 · Rain 工具箱</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f6fb;--ink:#10203d;--soft:#55657e;--line:#dce4f0;--sheet:#fff;--tint:#edf3ff;--link:#204fbd;--cta:#235ee0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(100% - 44px,1000px);margin:0 auto;padding:clamp(30px,7vh,78px) 0 40px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4vw,38px);letter-spacing:.025em}
+h2{font-size:18px;margin:30px 0 13px}
+h3{font-size:19px}
+p,small,footer{color:var(--soft);font-size:14px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #4387ff;outline-offset:4px}
+a:hover{color:var(--link)}
+header,article,.actions,.heading,.mark{display:flex;align-items:center}
+header,article{justify-content:space-between;gap:16px}
+.heading{gap:14px}
+header>a{font-size:14px;color:var(--link);white-space:nowrap}
+.mark{justify-content:center;flex:none;width:54px;height:54px;border-radius:16px;background:linear-gradient(140deg,#178fbb,#2244b8);color:white;font-size:25px;font-weight:700}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+nav a,section{background:var(--sheet);border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 12px #132f6306}
+nav a{padding:21px 22px;display:grid;grid-template-columns:1fr auto;gap:7px 8px;align-items:center}
+nav a:hover{border-color:var(--brand)}
+nav b{font-size:22px;letter-spacing:-.02em}
+nav b:before{content:"";display:inline-block;width:10px;height:10px;background:var(--brand);border-radius:50%;margin:0 10px 3px 0}
+nav p,nav strong{grid-column:1/-1}
+nav strong{font-size:15px;margin-top:16px;color:var(--link)}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+article{padding:20px 22px}
+article+article{border-top:1px solid var(--line)}
+article .mark{font-size:29px}
+.sea{background:#d8f2fc}.hive{background:#fff1cd}
+.actions{gap:10px}
+.actions a{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;padding:10px 15px;background:var(--tint);color:var(--link);font-size:14px;font-weight:600}
+.actions a:first-child{background:var(--cta);color:#fff}
+.actions a:hover{box-shadow:0 0 0 2px var(--link)}
+.actions svg{width:16px;height:16px}
+footer{margin-top:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#111a2a;--ink:#eef3ff;--soft:#b4c1d9;--line:#33415a;--sheet:#1a263a;--tint:#293e5e;--link:#a4c6ff}}
+@media(max-width:760px){
+main{width:min(100% - 32px,600px);padding-top:24px}
+nav{grid-template-columns:1fr;gap:10px}
+nav a{padding:13px 16px;gap:2px 8px}
+nav b{font-size:18px}
+nav strong{grid-area:1/2/3/3;margin:0}
+nav svg{display:none}
+nav p{grid-column:1;font-size:13px}
+article{align-items:stretch;flex-direction:column;padding:16px}
+.actions a{padding:11px 5px;flex:1}
+header{flex-wrap:wrap}
+header .mark{display:none}
+h2{margin-top:22px}
+}
+@media(max-width:390px){.actions svg{display:none}nav strong{font-size:13px}nav p{font-size:12px}nav a{padding:13px 12px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="heading"><span class="mark" aria-hidden="true">游</span><h1>海外游戏管理</h1></div><a href="/">工具箱门户 ↗</a></header>
+<h2>开发者后台</h2>
+<nav aria-label="打开各平台游戏列表">
+<a style="--brand:#0795cc" href="https://my.gamepix.com/games" target="_blank" rel="noopener noreferrer"><b>GamePix</b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg><p>Games · New Games / Live Games</p><strong>打开游戏列表</strong></a>
+<a style="--brand:#f15a5a" href="https://itch.io/dashboard" target="_blank" rel="noopener noreferrer"><b>itch.io</b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg><p>Creator Dashboard · Projects</p><strong>打开游戏列表</strong></a>
+<a style="--brand:#8850f4" href="https://developer.crazygames.com/games" target="_blank" rel="noopener noreferrer"><b>CrazyGames</b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg><p>Developer Portal · My Games</p><strong>打开游戏列表</strong></a>
+</nav>
+<h2 id="games">游戏快捷入口</h2>
+<section aria-labelledby="games">
+<article>
+<div class="heading"><span class="mark sea" aria-hidden="true">⭐</span><div><h3>捞个海星</h3><p lang="en">Starfish Cove</p></div></div>
+<div class="actions">
+<a href="https://rainunbound.itch.io/starfish-cove" target="_blank" rel="noopener noreferrer" aria-label="在 itch.io 玩捞个海星"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 16 10 5 17Z" fill="currentColor" stroke="none"/></svg>itch.io 在线玩</a>
+<a href="https://my.gamepix.com/games/starfish-cove" target="_blank" rel="noopener noreferrer" aria-label="在 GamePix 查看捞个海星审核进度">GamePix 查审核</a>
+</div>
+</article>
+<article>
+<div class="heading"><span class="mark hive" aria-hidden="true">🐝</span><div><h3>蜂群拾色</h3><p lang="en">Hive Mosaic</p></div></div>
+<div class="actions">
+<a href="https://rainunbound.itch.io/hive-mosaic" target="_blank" rel="noopener noreferrer" aria-label="在 itch.io 玩蜂群拾色"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 16 10 5 17Z" fill="currentColor" stroke="none"/></svg>itch.io 在线玩</a>
+<a href="https://my.gamepix.com/games/hive-mosaic" target="_blank" rel="noopener noreferrer" aria-label="在 GamePix 查看蜂群拾色审核进度">GamePix 查审核</a>
+</div>
+</article>
+</section>
+<footer>后台链接会在新标签页打开。登录对应的开发者账号，即可查看最新审核进度与上线状态。</footer>
+</main>
+</body>
+</html>
