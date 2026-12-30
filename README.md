@@ -17,7 +17,7 @@ Rain 的网页应用与 Windows 程序发布站：<https://rainydayssssss.github
 | Release `media-transcriber` | `media-transcriber` | 影音转文字 zip + `version.txt` |
 | Release `beijing-time-hotkey` | `beijing-time-hotkey` | 北京时间定时按键 zip + `version.txt` |
 | Release `sunian-voice` | `sunian-voice` | 苏念语音播报 zip + `version.txt`，不包括私人语音包 |
-| Release `toolbox` | `rain-toolbox` | Rain 工具箱启动器 `RainToolbox.exe` + `version.txt` + 程序目录 `catalog.txt` |
+| [`toolbox/`](./toolbox/) 和 Release `toolbox` | `rain-toolbox` | Rain 工具箱加密下载页、加密更新包和程序目录 `catalog.txt` |
 | Release `mystery` | `mystery-archive` | 诡秘档案 Windows 版 `mystery.zip` + `version.txt` |
 
 `audiobook/` 由听书工作流整体替换。`mystery/` 的迁移页保留原网址以读取浏览器旧档；后续游戏发布只更新 Release 中的 Windows 安装包。
